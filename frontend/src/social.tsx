@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { NavLink, Navigate, useNavigate } from 'react-router-dom'
 import { api, session, message } from './api'
+import Feed from './feed'
 
 function Shell({ children }: { children: ReactNode }) {
   const go = useNavigate()
@@ -10,7 +11,8 @@ function Shell({ children }: { children: ReactNode }) {
   if (!ok) return <Navigate to="/login" />
   return <main className="mx-auto max-w-xl space-y-4 p-4">
     <nav className="flex gap-4 font-semibold text-brand">
-      <NavLink to="/home">Discover</NavLink>
+      <NavLink to="/home">Home</NavLink>
+      <NavLink to="/discover">Discover</NavLink>
       <NavLink to="/profile">My profile</NavLink>
       <button className="ml-auto text-muted" onClick={async () => { await api.post('/auth/logout'); location.href = '/'; go('/') }}>Log out</button>
     </nav>
@@ -67,5 +69,6 @@ function ProfileForm() {
   </form>
 }
 
+export const Home = () => <Shell><Feed /></Shell>
 export const Discover = () => <Shell><People /></Shell>
 export const MyProfile = () => <Shell><ProfileForm /></Shell>
