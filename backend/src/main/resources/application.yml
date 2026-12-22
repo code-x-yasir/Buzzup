@@ -1,0 +1,12 @@
+spring:
+  datasource: {url: "jdbc:postgresql://localhost:5432/buzzup", username: buzzup, password: "${DB_PASSWORD}"}
+  mvc.problemdetails.enabled: true
+  mail:
+    host: ${MAIL_HOST}
+    port: ${MAIL_PORT}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties.mail.smtp: {auth: "${MAIL_AUTH:false}", starttls.enable: "${MAIL_AUTH:false}"}
+app:
+  jwt-secret: ${JWT_SECRET}
+  cookie-secure: ${COOKIE_SECURE:true}

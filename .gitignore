@@ -1,0 +1,7 @@
+.env
+target/
+node_modules/
+application.properties/
+dist/
+
+application.properties

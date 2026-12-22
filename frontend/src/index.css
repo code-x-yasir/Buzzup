@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@theme { --color-brand:#2878E5; --color-soft:#EAF4FF; --color-page:#F7FAFF; --color-ink:#172B4D; --color-muted:#718096; --color-line:#E5EDF7; }
+body { background: var(--color-page); color: var(--color-ink); }
+input { width:100%; border:1px solid var(--color-line); border-radius:.75rem; padding:.75rem 1rem; background:white; }
+.btn { display:block; width:100%; text-align:center; border-radius:.75rem; padding:.75rem 1.25rem; background:var(--color-brand); color:white; font-weight:600; }
+.btn:disabled { opacity:.6 }

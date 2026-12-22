@@ -1,0 +1,8 @@
+services:
+  db:
+    image: postgres:17
+    environment: {POSTGRES_DB: buzzup, POSTGRES_USER: buzzup, POSTGRES_PASSWORD: "${DB_PASSWORD:-devonly}"}
+    ports: ["5433:5432"]
+  mail:
+    image: axllent/mailpit
+    ports: ["1025:1025","8025:8025"]
