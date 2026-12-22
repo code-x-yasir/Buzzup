@@ -5,3 +5,5 @@ application.properties/
 dist/
 
 application.properties
+
+.idea/
