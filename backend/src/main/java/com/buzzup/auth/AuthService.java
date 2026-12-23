@@ -19,6 +19,7 @@ public class AuthService {
     private final JavaMailSender mail;
     private final BCryptPasswordEncoder passwords;
     private final JwtEncoder jwt;
+    @org.springframework.beans.factory.annotation.Value("${MAIL_FROM:no-reply@buzzup.local}") String from;
     private final SecureRandom random = new SecureRandom();
 
     AuthService(JdbcClient db, JavaMailSender mail, BCryptPasswordEncoder passwords, JwtEncoder jwt) {
@@ -104,7 +105,7 @@ public class AuthService {
     private String code() { return "%06d".formatted(random.nextInt(1_000_000)); }
     private void send(String to, String code) {
         var m = new SimpleMailMessage();
-        m.setFrom("no-reply@buzzup.local");
+        m.setFrom(from);
         m.setTo(to);
         m.setSubject("Your BuzzUp code");
         m.setText("Your code is " + code + ". It expires in 5 minutes.");
