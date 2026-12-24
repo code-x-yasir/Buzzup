@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { NavLink, Navigate, useNavigate } from 'react-router-dom'
 import { api, session, message } from './api'
 import Feed from './feed'
+import { House, Compass, MessageCircle, User, LogOut } from 'lucide-react'
 import Chat from './chat'
 import Avatar from './avatar'
 
@@ -11,16 +12,19 @@ function Shell({ children }: { children: ReactNode }) {
   useEffect(() => { session.then(() => api.get('/users/me')).then(() => setOk(true)).catch(() => setOk(false)) }, [])
   if (ok === undefined) return <p className="p-6">Loading…</p>
   if (!ok) return <Navigate to="/login" />
-  return <main className="mx-auto max-w-xl space-y-4 p-4">
-    <nav className="flex gap-4 font-semibold text-brand">
-      <NavLink to="/home">Home</NavLink>
-      <NavLink to="/discover">Discover</NavLink>
-      <NavLink to="/messages">Messages</NavLink>
-      <NavLink to="/profile">My profile</NavLink>
-      <button className="ml-auto text-muted" onClick={async () => { await api.post('/auth/logout'); location.href = '/'; go('/') }}>Log out</button>
+  const links = [['/home', 'Home', House], ['/discover', 'Discover', Compass], ['/messages', 'Messages', MessageCircle], ['/profile', 'Profile', User]] as const
+  const logout = async () => { await api.post('/auth/logout'); location.href = '/'; go('/') }
+  return <div className="mx-auto max-w-5xl md:grid md:grid-cols-[13rem_1fr] md:gap-6 md:px-4">
+    <header className="flex items-center justify-between px-4 pt-4 md:hidden">
+      <b className="display flex items-center gap-2 text-2xl"><img src="/logo.svg" alt="" className="size-10" />BuzzUp</b><button aria-label="Log out" onClick={logout}><LogOut /></button>
+    </header>
+    <nav className="fixed inset-x-0 bottom-0 z-10 flex justify-around border-t border-line bg-white p-2 md:sticky md:top-0 md:h-screen md:flex-col md:justify-start md:gap-2 md:border-0 md:bg-transparent md:pt-6">
+      <b className="display mb-4 hidden items-center gap-2 px-3 text-2xl md:flex"><img src="/logo.svg" alt="" className="size-10" />BuzzUp</b>
+      {links.map(([to, label, Icon]) => <NavLink key={to} to={to} className="side max-md:flex-col max-md:gap-0 max-md:px-3 max-md:py-1 max-md:text-xs"><Icon size={22} />{label}</NavLink>)}
+      <button className="side mt-auto hidden text-muted md:mb-6 md:flex" onClick={logout}><LogOut size={22} />Log out</button>
     </nav>
-    {children}
-  </main>
+    <main className="mx-auto w-full max-w-xl space-y-4 p-4 pb-24 md:pt-6">{children}</main>
+  </div>
 }
 
 type Person = { id: string; name: string; username: string; department: string | null; college: string; avatar_url: string | null }

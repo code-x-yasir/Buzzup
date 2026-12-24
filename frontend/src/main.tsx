@@ -6,19 +6,23 @@ import { Home, Discover, MyProfile, Messages } from './social'
 import './index.css'
 
 function Landing() {
-  return <main className="mx-auto grid min-h-screen max-w-5xl items-center gap-10 p-6 md:grid-cols-2">
-    <section className="space-y-5">
-      <p className="text-2xl font-bold text-brand">BuzzUp</p>
-      <h1 className="text-5xl font-bold leading-tight">Your Campus. Your People. Your Buzz.</h1>
-      <p className="text-muted">Join with your college email and find people from your own campus.</p>
-      <Link className="btn" to="/register">Create account</Link>
-      <Link className="block text-center text-brand" to="/login">Log in</Link>
+  const bubbles = [['CSE, 3rd sem', 'Anyone up for a DSA study circle?', '-rotate-3'], ['Music club', 'Jam session on Friday evening 🎸', 'rotate-2 ml-10'], ['Hostel life', 'Chai at the gate in 10? ☕', '-rotate-1 ml-3']]
+  return <main className="mx-auto grid min-h-screen max-w-5xl items-center gap-12 p-6 md:grid-cols-2">
+    <section className="space-y-6">
+      <p className="display flex items-center gap-3 text-3xl"><img src="/logo.svg" alt="" className="size-14" />BuzzUp</p>
+      <h1 className="text-6xl font-extrabold leading-[1.02]">Your campus.<br />Your people.<br /><span className="box-decoration-clone rounded-xl bg-[var(--honey)] px-2">Your buzz.</span></h1>
+      <p className="text-lg text-muted">Join with your college email and find the people you keep passing in the corridor.</p>
+      <Link className="btn" to="/register">Join your campus</Link>
+      <Link className="block text-center font-semibold text-brand" to="/login">I already have an account</Link>
     </section>
-    <figure className="mx-auto w-72 rotate-3 rounded-3xl border border-line bg-white p-6 shadow-xl">
-      <div className="mx-auto mb-6 h-3 w-16 rounded-full bg-soft" />
-      <div className="grid h-40 place-items-center rounded-2xl bg-soft text-6xl font-bold text-brand">You</div>
-      <figcaption className="mt-4"><b>Your campus ID, online</b><br /><span className="text-muted">Verified by college email</span></figcaption>
-    </figure>
+    <section aria-label="Examples of campus posts" className="space-y-5 rounded-[2.5rem] bg-brand p-8">
+      {bubbles.map(([who, what, tilt], i) => <div key={who} className={tilt}>
+        <div className="float rounded-3xl bg-white p-4 shadow-xl" style={{ animationDelay: `${i * .7}s` }}>
+          <b className="text-sm text-brand">{who}</b><p className="font-semibold">{what}</p>
+        </div>
+      </div>)}
+      <p className="text-center text-sm text-white">Example posts</p>
+    </section>
   </main>
 }
 
