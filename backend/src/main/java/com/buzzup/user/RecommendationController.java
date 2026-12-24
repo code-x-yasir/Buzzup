@@ -24,7 +24,7 @@ public class RecommendationController {
         UUID me = UUID.fromString(jwt.getSubject());
         db.sql("update users set last_active_at=now() where id=?").param(me).update();
         return db.sql("""
-            select u.id, u.full_name as name, p.username, p.department, i.name as college,
+            select u.id, u.full_name as name, u.avatar_url, p.username, p.department, i.name as college,
               (case when u.institution_id=m.institution_id then :college else 0 end
                + case when lower(p.department)=lower(mp.department) and p.department<>'' then :department else 0 end
                + case when p.semester=mp.semester then :semester else 0 end

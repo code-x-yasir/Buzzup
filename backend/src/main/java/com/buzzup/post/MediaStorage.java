@@ -11,14 +11,14 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Component
 public class MediaStorage {
-    record Media(String url, String id, String type) {}
+    public record Media(String url, String id, String type) {}
     // empty defaults: the app still starts without Cloudinary, only uploads are refused
     @Value("${CLOUDINARY_CLOUD_NAME:}") String cloud;
     @Value("${CLOUDINARY_API_KEY:}") String key;
     @Value("${CLOUDINARY_API_SECRET:}") String secret;
     private final RestClient http = RestClient.create();
 
-    Media upload(MultipartFile file) {
+    public Media upload(MultipartFile file) {
         String type = switch (String.valueOf(file.getContentType())) {
             case "image/jpeg", "image/png", "image/webp" -> "image";
             case "video/mp4" -> "video";
@@ -35,7 +35,7 @@ public class MediaStorage {
         return new Media((String) result.get("secure_url"), (String) result.get("public_id"), type);
     }
 
-    void delete(String type, String id) {
+    public void delete(String type, String id) {
         String time = String.valueOf(System.currentTimeMillis() / 1000);
         var body = form(time, "public_id=" + id + "&timestamp=" + time);
         body.add("public_id", id);

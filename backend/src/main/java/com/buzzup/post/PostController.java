@@ -28,7 +28,7 @@ public class PostController {
     @GetMapping("/feed") List<Map<String, Object>> feed(@AuthenticationPrincipal Jwt jwt, @RequestParam(defaultValue = "0") int page) {
         // followed authors get a 12 hour head start, so the feed stays mostly chronological
         return db.sql("""
-            select p.id, p.body, p.media_url, p.media_type, p.created_at, u.full_name as author, p.author_id=m.id as mine,
+            select p.id, p.body, p.media_url, p.media_type, p.created_at, u.full_name as author, u.avatar_url, p.author_id=m.id as mine,
               (select count(*) from post_likes l where l.post_id=p.id) as likes,
               exists(select 1 from post_likes l where l.post_id=p.id and l.user_id=m.id) as liked,
               (select count(*) from comments c where c.post_id=p.id) as comments

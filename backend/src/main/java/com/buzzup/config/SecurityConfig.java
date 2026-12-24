@@ -27,7 +27,7 @@ public class SecurityConfig {
     @Bean SecurityFilterChain chain(HttpSecurity http) throws Exception {
         return http.csrf(c -> c.disable())
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-            .authorizeHttpRequests(a -> a.requestMatchers("/api/auth/**", "/error").permitAll().requestMatchers("/api/**").authenticated().anyRequest().permitAll())
+            .authorizeHttpRequests(a -> a.requestMatchers("/api/auth/**", "/error", "/ws").permitAll().requestMatchers("/api/**").authenticated().anyRequest().permitAll())
             .oauth2ResourceServer(o -> o.jwt(Customizer.withDefaults()))
             .build();
     }

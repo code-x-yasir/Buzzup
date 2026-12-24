@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route, Link, useNavigate } from 'react-router-dom'
 import { api, signIn, message } from './api'
-import { Home, Discover, MyProfile } from './social'
+import { Home, Discover, MyProfile, Messages } from './social'
 import './index.css'
 
 function Landing() {
@@ -68,5 +68,6 @@ createRoot(document.getElementById('root')!).render(<BrowserRouter><Routes>
   <Route path="/login" element={<Auth key="l" mode="login" />} />
   <Route path="/home" element={<Home />} />
   <Route path="/discover" element={<Discover />} />
+  <Route path="/messages" element={<Messages />} />
   <Route path="/profile" element={<MyProfile />} />
 </Routes></BrowserRouter>)

@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { api, message } from './api'
+import Avatar from './avatar'
 
-type Post = { id: string; body: string; created_at: string; author: string; media_url: string | null; media_type: string | null; mine: boolean; likes: number; liked: boolean; comments: number }
+type Post = { id: string; body: string; created_at: string; author: string; avatar_url: string | null; media_url: string | null; media_type: string | null; mine: boolean; likes: number; liked: boolean; comments: number }
 type Comment = { id: string; body: string; author: string }
 
 function Card({ post, reload, onError }: { post: Post; reload: () => Promise<void>; onError: (e: unknown) => void }) {
@@ -20,7 +21,8 @@ function Card({ post, reload, onError }: { post: Post; reload: () => Promise<voi
   }
   return <article className="space-y-3 rounded-2xl border border-line bg-white p-4">
     <header className="flex justify-between gap-2">
-      <div><b>{post.author}</b><p className="text-sm text-muted">{new Date(post.created_at).toLocaleString()}</p></div>
+      <Avatar name={post.author} url={post.avatar_url} />
+      <div className="flex-1"><b>{post.author}</b><p className="text-sm text-muted">{new Date(post.created_at).toLocaleString()}</p></div>
       {post.mine && <button className="text-sm text-muted" disabled={busy}
         onClick={() => confirm('Delete this post?') && run(async () => { await api.delete(path); await reload() })}>Delete</button>}
     </header>

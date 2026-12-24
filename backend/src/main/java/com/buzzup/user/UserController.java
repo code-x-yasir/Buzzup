@@ -20,7 +20,7 @@ public class UserController {
 
     @GetMapping("/me") Map<String, Object> me(@AuthenticationPrincipal Jwt jwt) {
         return db.sql("""
-            select u.full_name as name, i.name as college, p.username, p.department, p.semester, p.bio,
+            select u.full_name as name, u.avatar_url, i.name as college, p.username, p.department, p.semester, p.bio,
               array_to_string(p.interests, ', ') as interests, coalesce(p.discoverable, true) as discoverable,
               (select count(*) from follows where followee_id=u.id) as followers,
               (select count(*) from follows where follower_id=u.id) as following
